@@ -628,3 +628,4 @@ async function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+window.addEventListener("hashchange", readURLHash);
