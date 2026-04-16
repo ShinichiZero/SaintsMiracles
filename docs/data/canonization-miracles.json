@@ -1,0 +1,679 @@
+[
+  {
+    "id": "john_paul_ii",
+    "name": "St. John Paul II",
+    "canonized_year": 2014,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern"
+    ]
+  },
+  {
+    "id": "pio_of_pietrelcina",
+    "name": "St. Pio of Pietrelcina (Padre Pio)",
+    "canonized_year": 2002,
+    "pope": "Pope John Paul II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern"
+    ]
+  },
+  {
+    "id": "kateri_tekakwitha",
+    "name": "St. Kateri Tekakwitha",
+    "canonized_year": 2012,
+    "pope": "Pope Benedict XVI",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "North America"
+    ]
+  },
+  {
+    "id": "john_henry_newman",
+    "name": "St. John Henry Newman",
+    "canonized_year": 2019,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern"
+    ]
+  },
+  {
+    "id": "faustina_kowalska",
+    "name": "St. Faustina Kowalska",
+    "canonized_year": 2000,
+    "pope": "Pope John Paul II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern"
+    ]
+  },
+  {
+    "id": "oscar_romero",
+    "name": "St. Óscar Romero",
+    "canonized_year": 2018,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern",
+      "Martyr"
+    ]
+  },
+  {
+    "id": "damien_of_molokai",
+    "name": "St. Damien of Molokai",
+    "canonized_year": 2009,
+    "pope": "Pope Benedict XVI",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern"
+    ]
+  },
+  {
+    "id": "charles_de_foucauld",
+    "name": "St. Charles de Foucauld",
+    "canonized_year": 2022,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern"
+    ]
+  },
+  {
+    "id": "titus_brandsma",
+    "name": "St. Titus Brandsma",
+    "canonized_year": 2022,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern",
+      "Martyr"
+    ]
+  },
+  {
+    "id": "louis_martin",
+    "name": "St. Louis Martin",
+    "canonized_year": 2015,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern",
+      "Couples"
+    ]
+  },
+  {
+    "id": "zelie_martin",
+    "name": "St. Zélie Martin",
+    "canonized_year": 2015,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern",
+      "Couples"
+    ]
+  },
+  {
+    "id": "jose_sanchez_del_rio",
+    "name": "St. José Sánchez del Río",
+    "canonized_year": 2016,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern",
+      "Martyr"
+    ]
+  },
+  {
+    "id": "charbel_makhlouf",
+    "name": "St. Charbel Makhlouf",
+    "canonized_year": 1977,
+    "pope": "Pope Paul VI",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Middle East"
+    ]
+  },
+  {
+    "id": "dulce_of_the_poor",
+    "name": "St. Dulce of the Poor",
+    "canonized_year": 2019,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "South America",
+      "Modern"
+    ]
+  },
+  {
+    "id": "marguerite_bays",
+    "name": "St. Marguerite Bays",
+    "canonized_year": 2019,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Europe",
+      "Modern"
+    ]
+  },
+  {
+    "id": "alphonsa",
+    "name": "St. Alphonsa",
+    "canonized_year": 2008,
+    "pope": "Pope Benedict XVI",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Asia",
+      "Modern"
+    ]
+  },
+  {
+    "id": "mariam_thresia",
+    "name": "St. Mariam Thresia",
+    "canonized_year": 2019,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Asia",
+      "Modern"
+    ]
+  },
+  {
+    "id": "artemide_zatti",
+    "name": "St. Artemide Zatti",
+    "canonized_year": 2022,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern"
+    ]
+  },
+  {
+    "id": "mama_antula",
+    "name": "St. María Antonia of Saint Joseph (Mama Antula)",
+    "canonized_year": 2024,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "South America",
+      "Modern"
+    ]
+  },
+  {
+    "id": "maria_goretti",
+    "name": "St. Maria Goretti",
+    "canonized_year": 1950,
+    "pope": "Pope Pius XII",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical"
+    ]
+  },
+  {
+    "id": "maximilian_kolbe",
+    "name": "St. Maximilian Kolbe",
+    "canonized_year": 1982,
+    "pope": "Pope John Paul II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Martyr"
+    ]
+  },
+  {
+    "id": "mother_teresa",
+    "name": "St. Teresa of Calcutta",
+    "canonized_year": 2016,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern"
+    ]
+  },
+  {
+    "id": "john_xxiii",
+    "name": "St. John XXIII",
+    "canonized_year": 2014,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Pope",
+      "Modern"
+    ]
+  },
+  {
+    "id": "paul_vi",
+    "name": "St. Paul VI",
+    "canonized_year": 2018,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Pope",
+      "Modern"
+    ]
+  },
+  {
+    "id": "gianna_beretta_molla",
+    "name": "St. Gianna Beretta Molla",
+    "canonized_year": 2004,
+    "pope": "Pope John Paul II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern"
+    ]
+  },
+  {
+    "id": "josemaria_escriva",
+    "name": "St. Josemaría Escrivá",
+    "canonized_year": 2002,
+    "pope": "Pope John Paul II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern"
+    ]
+  },
+  {
+    "id": "katharine_drexel",
+    "name": "St. Katharine Drexel",
+    "canonized_year": 2000,
+    "pope": "Pope John Paul II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "North America",
+      "Modern"
+    ]
+  },
+  {
+    "id": "junipero_serra",
+    "name": "St. Junípero Serra",
+    "canonized_year": 2015,
+    "pope": "Pope Francis",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "North America",
+      "Modern"
+    ]
+  },
+  {
+    "id": "marianne_cope",
+    "name": "St. Marianne Cope",
+    "canonized_year": 2012,
+    "pope": "Pope Benedict XVI",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "North America",
+      "Modern"
+    ]
+  },
+  {
+    "id": "pedro_calungsod",
+    "name": "St. Pedro Calungsod",
+    "canonized_year": 2012,
+    "pope": "Pope Benedict XVI",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Asia",
+      "Martyr",
+      "Modern"
+    ]
+  },
+  {
+    "id": "bernadette_soubirous",
+    "name": "St. Bernadette Soubirous",
+    "canonized_year": 1933,
+    "pope": "Pope Pius XI",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "joan_of_arc",
+    "name": "St. Joan of Arc",
+    "canonized_year": 1920,
+    "pope": "Pope Benedict XV",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Martyr",
+      "Europe"
+    ]
+  },
+  {
+    "id": "john_bosco",
+    "name": "St. John Bosco",
+    "canonized_year": 1934,
+    "pope": "Pope Pius XI",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "therese_of_lisieux",
+    "name": "St. Thérèse of Lisieux",
+    "canonized_year": 1925,
+    "pope": "Pope Pius XI",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "francis_xavier",
+    "name": "St. Francis Xavier",
+    "canonized_year": 1622,
+    "pope": "Pope Gregory XV",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Asia",
+      "Historical"
+    ]
+  },
+  {
+    "id": "ignatius_of_loyola",
+    "name": "St. Ignatius of Loyola",
+    "canonized_year": 1622,
+    "pope": "Pope Gregory XV",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "teresa_of_avila",
+    "name": "St. Teresa of Ávila",
+    "canonized_year": 1622,
+    "pope": "Pope Gregory XV",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "philip_neri",
+    "name": "St. Philip Neri",
+    "canonized_year": 1622,
+    "pope": "Pope Gregory XV",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "isidore_the_farmer",
+    "name": "St. Isidore the Farmer",
+    "canonized_year": 1622,
+    "pope": "Pope Gregory XV",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "francis_of_assisi",
+    "name": "St. Francis of Assisi",
+    "canonized_year": 1228,
+    "pope": "Pope Gregory IX",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "dominic",
+    "name": "St. Dominic",
+    "canonized_year": 1234,
+    "pope": "Pope Gregory IX",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "thomas_aquinas",
+    "name": "St. Thomas Aquinas",
+    "canonized_year": 1323,
+    "pope": "Pope John XXII",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "catherine_of_siena",
+    "name": "St. Catherine of Siena",
+    "canonized_year": 1461,
+    "pope": "Pope Pius II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "john_of_the_cross",
+    "name": "St. John of the Cross",
+    "canonized_year": 1726,
+    "pope": "Pope Benedict XIII",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  },
+  {
+    "id": "teresa_benedicta_of_the_cross",
+    "name": "St. Teresa Benedicta of the Cross (Edith Stein)",
+    "canonized_year": 1998,
+    "pope": "Pope John Paul II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Modern",
+      "Martyr",
+      "Europe"
+    ]
+  },
+  {
+    "id": "juan_diego",
+    "name": "St. Juan Diego",
+    "canonized_year": 2002,
+    "pope": "Pope John Paul II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "North America",
+      "Modern"
+    ]
+  },
+  {
+    "id": "andrew_kim_taegon",
+    "name": "St. Andrew Kim Taegon",
+    "canonized_year": 1984,
+    "pope": "Pope John Paul II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Asia",
+      "Martyr"
+    ]
+  },
+  {
+    "id": "lorenzo_ruiz",
+    "name": "St. Lorenzo Ruiz",
+    "canonized_year": 1987,
+    "pope": "Pope John Paul II",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Asia",
+      "Martyr"
+    ]
+  },
+  {
+    "id": "hildegard_of_bingen",
+    "name": "St. Hildegard of Bingen",
+    "canonized_year": 2012,
+    "pope": "Pope Benedict XVI",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Europe"
+    ]
+  },
+  {
+    "id": "frances_xavier_cabrini",
+    "name": "St. Frances Xavier Cabrini",
+    "canonized_year": 1946,
+    "pope": "Pope Pius XII",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "North America",
+      "Historical"
+    ]
+  },
+  {
+    "id": "rose_of_lima",
+    "name": "St. Rose of Lima",
+    "canonized_year": 1671,
+    "pope": "Pope Clement X",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "South America",
+      "Historical"
+    ]
+  },
+  {
+    "id": "martin_de_porros",
+    "name": "St. Martin de Porres",
+    "canonized_year": 1962,
+    "pope": "Pope John XXIII",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "South America",
+      "Historical"
+    ]
+  },
+  {
+    "id": "anthony_of_padua",
+    "name": "St. Anthony of Padua",
+    "canonized_year": 1232,
+    "pope": "Pope Gregory IX",
+    "location": null,
+    "miracle_description": null,
+    "scientific_note": null,
+    "tags": [
+      "Historical",
+      "Europe"
+    ]
+  }
+]
