@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self'; font-src 'self';" />
+  <meta name="description" content="A sacred archive and visual index of miracles recognized in Catholic canonization causes throughout history." />
+  <title>Canonization Miracles Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="./" class="site-brand" aria-label="Canonization Miracles Atlas home">
+        <img src="./assets/logo.svg" alt="" width="40" height="40" class="site-logo" />
+        <span class="site-title">Canonization Miracles Atlas</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <button class="nav-btn" data-view="timeline" aria-pressed="false">Timeline</button>
+        <button class="nav-btn" data-view="map" aria-pressed="false">Map</button>
+        <button class="nav-btn" data-view="archive" aria-pressed="true">Archive</button>
+        <button class="nav-btn" data-view="stats" aria-pressed="false">Stats</button>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <h1 id="hero-heading" class="hero-title">Canonization Miracles Atlas</h1>
+        <p class="hero-subtitle">A sacred archive of miracles recognized in Catholic canonization causes — spanning eight centuries of faith, healing, and divine intervention.</p>
+        <p class="hero-count" id="hero-count" aria-live="polite">Loading saints…</p>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="Search and filter saints">
+      <div class="filter-inner">
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only">Search saints</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search by name or pope…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter by tag">
+          <div id="tag-filters" class="tag-filters"></div>
+        </div>
+        <div class="filter-group">
+          <label for="pope-filter" class="filter-label">Pope</label>
+          <select id="pope-filter" class="filter-select" aria-label="Filter by canonizing pope">
+            <option value="">All Popes</option>
+          </select>
+        </div>
+        <button class="reset-btn" id="reset-btn" aria-label="Reset all filters">Reset</button>
+      </div>
+      <p class="filter-status" id="filter-status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <div class="view-container">
+      <!-- Timeline View -->
+      <section id="view-timeline" class="view" aria-label="Timeline of canonizations" hidden>
+        <div class="timeline-wrap">
+          <ol class="timeline" id="timeline-list" aria-label="Chronological list of saints"></ol>
+        </div>
+      </section>
+
+      <!-- Map View -->
+      <section id="view-map" class="view" aria-label="Map of canonization locations" hidden>
+        <div class="map-layout">
+          <div id="leaflet-map" class="map-container" aria-label="World map"></div>
+          <aside class="map-sidebar" aria-label="Map information">
+            <h2 class="sidebar-heading">About the Map</h2>
+            <p class="sidebar-note">Precise miracle locations have not yet been recorded in this dataset. The map is centered on Vatican City, where canonizations are proclaimed.</p>
+            <p class="sidebar-note">All <span id="map-saint-count">0</span> saints in this atlas await precise geolocation data.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Archive View -->
+      <section id="view-archive" class="view" aria-label="Archive of saints">
+        <div class="card-grid" id="card-grid" role="list" aria-label="Saints archive"></div>
+      </section>
+
+      <!-- Stats View -->
+      <section id="view-stats" class="view" aria-label="Statistics" hidden>
+        <div class="stats-container" id="stats-container"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Detail Drawer -->
+  <aside
+    id="detail-drawer"
+    class="detail-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Saint details"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="drawer-title">Saint Details</h2>
+        <button class="drawer-close" id="drawer-close" aria-label="Close details">✕</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-nav" aria-label="Navigate saints">
+        <button class="drawer-prev" id="drawer-prev" aria-label="Previous saint">← Previous</button>
+        <button class="drawer-next" id="drawer-next" aria-label="Next saint">Next →</button>
+      </div>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true" hidden></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-text">Canonization Miracles Atlas · Built for scholarship and devotion · Data sourced from public Church records</p>
+      <p class="footer-text"><small>Canonization data is historical and scholarly in nature. All saints listed have been formally canonized by the Catholic Church.</small></p>
+    </div>
+  </footer>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN/WPeE="
+    crossorigin=""
+    defer
+  ></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
