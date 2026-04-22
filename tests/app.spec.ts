@@ -105,4 +105,55 @@ test.describe("Canonization Miracles Atlas", () => {
     const title = await page.locator("#drawer-title").textContent();
     expect(title).toContain("Francis of Assisi");
   });
+
+  test("birthday secret opens and closes with focus restore", async ({ page }) => {
+    const trigger = page.locator("#mom-secret-trigger");
+    await trigger.focus();
+    await trigger.click();
+
+    const overlay = page.locator("#mom-secret-overlay");
+    await expect(overlay).toBeVisible({ timeout: 3000 });
+
+    await page.keyboard.press("Escape");
+    await expect(overlay).toBeHidden({ timeout: 3000 });
+    await expect(trigger).toBeFocused();
+  });
+
+  test("birthday secret unlocks with keypad", async ({ page }) => {
+    await page.locator("#mom-secret-trigger").click();
+
+    const digits = ["2", "5", "0", "4", "1", "9", "7", "4"];
+    for (const d of digits) {
+      await page.locator(`.mom-key[data-secret-key='${d}']`).click();
+    }
+
+    await page.locator("#mom-secret-confirm").click();
+
+    await expect(page.locator("#mom-secret-success")).toBeVisible({ timeout: 3000 });
+    await expect(page.locator(".mom-secret-message")).toContainText("Sei la mamma migliore del mondo, buon compleanno", { timeout: 3000 });
+  });
+
+  test("birthday secret supports keyboard digits backspace and enter", async ({ page }) => {
+    await page.locator("#mom-secret-trigger").click();
+
+    await page.keyboard.type("2504197");
+    await expect(page.locator(".mom-secret-slot.filled")).toHaveCount(7);
+    await page.keyboard.press("Backspace");
+    await expect(page.locator(".mom-secret-slot.filled")).toHaveCount(6);
+    await page.keyboard.type("74");
+    await expect(page.locator(".mom-secret-slot.filled")).toHaveCount(8);
+    await page.keyboard.press("Enter");
+
+    await expect(page.locator("#mom-secret-success")).toBeVisible({ timeout: 3000 });
+  });
+
+  test("birthday secret rejects invalid pin", async ({ page }) => {
+    await page.locator("#mom-secret-trigger").click();
+    await page.keyboard.type("11111111");
+    await page.keyboard.press("Enter");
+
+    await expect(page.locator("#mom-secret-success")).toBeHidden();
+    await expect(page.locator("#mom-secret-status")).toContainText("does not match", { timeout: 3000 });
+    await expect(page.locator(".mom-secret-slot.filled")).toHaveCount(0);
+  });
 });

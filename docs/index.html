@@ -134,8 +134,82 @@
     <div class="footer-inner">
       <p class="footer-text">Canonization Miracles Atlas · Built for scholarship and devotion · Data sourced from public Church records</p>
       <p class="footer-text"><small>Canonization data is historical and scholarly in nature. All saints listed have been formally canonized by the Catholic Church.</small></p>
+      <button
+        class="mom-secret-trigger"
+        id="mom-secret-trigger"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="mom-secret-overlay"
+      >
+        A little secret for mom <span aria-hidden="true">&#10084;&#65039;</span>
+      </button>
     </div>
   </footer>
+
+  <div
+    id="mom-secret-overlay"
+    class="mom-secret-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="mom-secret-title"
+    aria-describedby="mom-secret-description"
+    hidden
+  >
+    <section class="mom-secret-shell" role="document">
+      <button class="mom-secret-close" id="mom-secret-close" type="button" aria-label="Close surprise">&#10005;</button>
+      <p class="mom-secret-kicker">Dedicated to my mom <span aria-hidden="true">&#10084;&#65039;</span></p>
+      <h2 class="mom-secret-title" id="mom-secret-title">A little secret for mom</h2>
+      <p class="mom-secret-description" id="mom-secret-description">Enter your birthdate in DDMMYYYY format.</p>
+
+      <div class="mom-secret-display" id="mom-secret-display" role="status" aria-live="polite" aria-atomic="true" aria-label="8 digit birthdate entry display">
+        <span class="mom-secret-slot" data-secret-slot="0" aria-hidden="true"></span>
+        <span class="mom-secret-slot" data-secret-slot="1" aria-hidden="true"></span>
+        <span class="mom-secret-slot" data-secret-slot="2" aria-hidden="true"></span>
+        <span class="mom-secret-slot" data-secret-slot="3" aria-hidden="true"></span>
+        <span class="mom-secret-slot" data-secret-slot="4" aria-hidden="true"></span>
+        <span class="mom-secret-slot" data-secret-slot="5" aria-hidden="true"></span>
+        <span class="mom-secret-slot" data-secret-slot="6" aria-hidden="true"></span>
+        <span class="mom-secret-slot" data-secret-slot="7" aria-hidden="true"></span>
+      </div>
+      <p class="mom-secret-status" id="mom-secret-status" aria-live="polite" aria-atomic="true">Type 8 digits to continue.</p>
+
+      <section class="mom-secret-entry" id="mom-secret-entry" aria-label="Numeric keypad area">
+        <div class="mom-secret-keypad" role="group" aria-label="Numeric keypad">
+          <button class="mom-key" type="button" data-secret-key="1">1</button>
+          <button class="mom-key" type="button" data-secret-key="2">2</button>
+          <button class="mom-key" type="button" data-secret-key="3">3</button>
+          <button class="mom-key" type="button" data-secret-key="4">4</button>
+          <button class="mom-key" type="button" data-secret-key="5">5</button>
+          <button class="mom-key" type="button" data-secret-key="6">6</button>
+          <button class="mom-key" type="button" data-secret-key="7">7</button>
+          <button class="mom-key" type="button" data-secret-key="8">8</button>
+          <button class="mom-key" type="button" data-secret-key="9">9</button>
+          <button class="mom-key mom-key-action" type="button" data-secret-action="clear">Clear</button>
+          <button class="mom-key" type="button" data-secret-key="0">0</button>
+          <button class="mom-key mom-key-action" type="button" data-secret-action="delete">Delete</button>
+        </div>
+        <button class="mom-secret-confirm" id="mom-secret-confirm" type="button">Confirm</button>
+      </section>
+
+      <section class="mom-secret-success" id="mom-secret-success" aria-label="Birthday reward" hidden>
+        <div class="mom-secret-bloom" aria-hidden="true"></div>
+        <div class="mom-secret-particles" aria-hidden="true">
+          <span class="mom-particle">&#10084;</span>
+          <span class="mom-particle">&#10022;</span>
+          <span class="mom-particle">&#10084;</span>
+          <span class="mom-particle">&#10022;</span>
+          <span class="mom-particle">&#10084;</span>
+          <span class="mom-particle">&#10022;</span>
+          <span class="mom-particle">&#10084;</span>
+          <span class="mom-particle">&#10022;</span>
+        </div>
+        <article class="mom-secret-card" tabindex="-1">
+          <p class="mom-secret-message">Sei la mamma migliore del mondo, buon compleanno <span aria-hidden="true">&#10084;&#65039;</span></p>
+        </article>
+      </section>
+    </section>
+  </div>
 
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"

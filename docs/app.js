@@ -8,6 +8,10 @@
 // ---- Constants ----
 const DATA_URL = "./data/canonization-miracles.json";
 const VATICAN = [41.9029, 12.4534];
+// Static-site note: client-side PIN checks can hide intent, but they are not real authentication.
+const MOM_SECRET_PIN_HASH = "fa69d22a24099f895c9606583e24df778ec1bf3c0c47fba7c9c4b579def9653c";
+const MOM_SECRET_PIN_REGEX = /^[0-9]{8}$/;
+const MOM_SECRET_SUCCESS_MESSAGE = "Sei la mamma migliore del mondo, buon compleanno ❤️";
 
 // ---- State ----
 const state = {
@@ -19,6 +23,12 @@ const state = {
     search: "",
     tag: "",
     pope: "",
+  },
+  momSecret: {
+    isOpen: false,
+    digits: "",
+    isSuccess: false,
+    isPending: false,
   },
 };
 
@@ -494,8 +504,289 @@ function setupDrawerListeners() {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      const secretOverlay = $("#mom-secret-overlay");
+      if (secretOverlay && !secretOverlay.hidden) return;
       const drawer = $("#detail-drawer");
       if (drawer && !drawer.hidden) closeDrawer();
+    }
+  });
+}
+
+// ---- Birthday Surprise ----
+async function sha256Hex(value) {
+  const encoder = new TextEncoder();
+  const bytes = encoder.encode(value);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function setupMomSecret() {
+  const trigger = $("#mom-secret-trigger");
+  const overlay = $("#mom-secret-overlay");
+  const closeBtn = $("#mom-secret-close");
+  const display = $("#mom-secret-display");
+  const slots = $$(".mom-secret-slot", overlay || document);
+  const statusEl = $("#mom-secret-status");
+  const entrySection = $("#mom-secret-entry");
+  const successSection = $("#mom-secret-success");
+  const confirmBtn = $("#mom-secret-confirm");
+  const keypadButtons = $$(".mom-key", overlay || document);
+  const successCard = $(".mom-secret-card", overlay || document);
+  const successMessage = $(".mom-secret-message", overlay || document);
+
+  if (
+    !trigger
+    || !overlay
+    || !closeBtn
+    || !display
+    || !statusEl
+    || !entrySection
+    || !successSection
+    || !confirmBtn
+    || slots.length !== 8
+  ) {
+    return;
+  }
+
+  let returnFocusEl = null;
+  let successTransitionTimer = null;
+  if (successMessage) successMessage.textContent = MOM_SECRET_SUCCESS_MESSAGE;
+
+  function setStatus(message, isError = false) {
+    statusEl.textContent = message;
+    statusEl.classList.toggle("error", isError);
+  }
+
+  function updateMaskedDisplay() {
+    const digitsEntered = state.momSecret.digits.length;
+    display.setAttribute("aria-label", `${digitsEntered} of 8 digits entered`);
+    slots.forEach((slot, idx) => {
+      const isFilled = idx < digitsEntered;
+      slot.textContent = isFilled ? "•" : "";
+      slot.classList.toggle("filled", isFilled);
+    });
+  }
+
+  function setPadEnabled(enabled) {
+    keypadButtons.forEach((btn) => {
+      btn.disabled = !enabled;
+    });
+    confirmBtn.disabled = !enabled;
+  }
+
+  function resetSecretUI() {
+    if (successTransitionTimer) {
+      clearTimeout(successTransitionTimer);
+      successTransitionTimer = null;
+    }
+    state.momSecret.digits = "";
+    state.momSecret.isSuccess = false;
+    state.momSecret.isPending = false;
+    overlay.classList.remove("is-success");
+    entrySection.hidden = false;
+    entrySection.setAttribute("aria-hidden", "false");
+    successSection.hidden = true;
+    successSection.setAttribute("aria-hidden", "true");
+    setPadEnabled(true);
+    updateMaskedDisplay();
+    setStatus("Type 8 digits to continue.");
+  }
+
+  function getFocusableElements() {
+    return $$(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      overlay
+    ).filter((node) => node.getClientRects().length > 0);
+  }
+
+  function trapFocus(event) {
+    const focusables = getFocusableElements();
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+      return;
+    }
+    if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function closeSecret() {
+    if (!state.momSecret.isOpen) return;
+    state.momSecret.isOpen = false;
+    overlay.hidden = true;
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("is-mom-secret-open");
+    resetSecretUI();
+
+    if (returnFocusEl && typeof returnFocusEl.focus === "function") {
+      returnFocusEl.focus();
+    }
+    returnFocusEl = null;
+  }
+
+  function openSecret() {
+    if (state.momSecret.isOpen) return;
+    returnFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : trigger;
+    state.momSecret.isOpen = true;
+    resetSecretUI();
+    overlay.hidden = false;
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("is-mom-secret-open");
+
+    requestAnimationFrame(() => {
+      closeBtn.focus();
+    });
+  }
+
+  function appendDigit(rawDigit) {
+    if (state.momSecret.isSuccess || state.momSecret.isPending) return;
+    if (!/^[0-9]$/.test(rawDigit)) return;
+    if (state.momSecret.digits.length >= 8) return;
+
+    state.momSecret.digits += rawDigit;
+    updateMaskedDisplay();
+
+    if (state.momSecret.digits.length === 8) {
+      setStatus("Press Confirm or Enter.");
+    } else {
+      setStatus("Type 8 digits to continue.");
+    }
+  }
+
+  function deleteDigit() {
+    if (state.momSecret.isSuccess || state.momSecret.isPending) return;
+    if (state.momSecret.digits.length === 0) return;
+
+    state.momSecret.digits = state.momSecret.digits.slice(0, -1);
+    updateMaskedDisplay();
+    setStatus("Type 8 digits to continue.");
+  }
+
+  function clearDigits() {
+    if (state.momSecret.isSuccess || state.momSecret.isPending) return;
+    state.momSecret.digits = "";
+    updateMaskedDisplay();
+    setStatus("Entry cleared.");
+  }
+
+  function revealSuccess() {
+    state.momSecret.isSuccess = true;
+    setPadEnabled(false);
+    successSection.hidden = false;
+    successSection.setAttribute("aria-hidden", "false");
+    overlay.classList.add("is-success");
+    setStatus("Message unlocked.");
+
+    successTransitionTimer = setTimeout(() => {
+      entrySection.hidden = true;
+      entrySection.setAttribute("aria-hidden", "true");
+      if (successCard) successCard.focus();
+    }, 520);
+  }
+
+  async function confirmSecret() {
+    if (state.momSecret.isSuccess || state.momSecret.isPending) return;
+    const maybePin = state.momSecret.digits;
+
+    if (!MOM_SECRET_PIN_REGEX.test(maybePin)) {
+      setStatus("Please enter exactly 8 digits.", true);
+      return;
+    }
+
+    if (!crypto || !crypto.subtle) {
+      setStatus("Verification is unavailable right now.", true);
+      return;
+    }
+
+    state.momSecret.isPending = true;
+    confirmBtn.disabled = true;
+
+    try {
+      const digest = await sha256Hex(maybePin);
+      if (digest === MOM_SECRET_PIN_HASH) {
+        revealSuccess();
+      } else {
+        state.momSecret.digits = "";
+        updateMaskedDisplay();
+        setStatus("That date does not match. Try again.", true);
+      }
+    } catch (_e) {
+      setStatus("Unable to verify. Please try again.", true);
+    } finally {
+      state.momSecret.isPending = false;
+      if (!state.momSecret.isSuccess) confirmBtn.disabled = false;
+    }
+  }
+
+  trigger.addEventListener("click", openSecret);
+  closeBtn.addEventListener("click", closeSecret);
+
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) {
+      closeSecret();
+    }
+  });
+
+  keypadButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.secretKey;
+      const action = btn.dataset.secretAction;
+      if (key) {
+        appendDigit(key);
+        return;
+      }
+      if (action === "delete") {
+        deleteDigit();
+        return;
+      }
+      if (action === "clear") {
+        clearDigits();
+      }
+    });
+  });
+
+  confirmBtn.addEventListener("click", () => {
+    void confirmSecret();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!state.momSecret.isOpen) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      closeSecret();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      trapFocus(event);
+      return;
+    }
+
+    if (state.momSecret.isSuccess || state.momSecret.isPending) return;
+
+    if (/^[0-9]$/.test(event.key)) {
+      event.preventDefault();
+      appendDigit(event.key);
+      return;
+    }
+
+    if (event.key === "Backspace") {
+      event.preventDefault();
+      deleteDigit();
+      return;
+    }
+
+    if (event.key === "Enter") {
+      event.preventDefault();
+      void confirmSecret();
     }
   });
 }
@@ -609,6 +900,7 @@ async function init() {
   setupNav();
   setupDrawerListeners();
   setupFilterListeners();
+  setupMomSecret();
 
   try {
     state.saints = await loadData();
